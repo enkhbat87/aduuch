@@ -1,0 +1,13 @@
+# Харилцагчдын хувийн мэдээлэл — хэзээ ч repo-д оруулахгүй
+data/requests.json
+data/*.tmp
+*.tmp
+
+# Нууц тохиргоо
+.env
+.env.*
+
+# Систем
+node_modules/
+.DS_Store
+.vercel

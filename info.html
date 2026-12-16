@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+<title>{{meta.info.title}}</title>
+<meta name="description" content="{{meta.info.desc}}">
+<!--#include head-->
+</head>
+<body>
+
+<!--#include header-->
+
+<main>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h1 style="font-size:clamp(36px,5vw,56px)">{{nav.info}}</h1>
+      <p>{{info.sub}}</p>
+    </div>
+
+    <div class="info-layout">
+      <nav class="toc" aria-label="{{info.toc}}">
+        <a href="#company">{{info.company}}</a>
+        <a href="#terms">{{info.terms}}</a>
+        <a href="#reports">{{info.reports}}</a>
+        <a href="#rights">{{info.rights}}</a>
+        <a href="#complaints">{{info.complaints}}</a>
+        <a href="#responsible">{{info.responsible}}</a>
+        <a href="#privacy">{{info.privacy}}</a>
+      </nav>
+
+      <div>
+        <section class="info-block" id="company">
+          <h2>{{info.company}}</h2>
+          <dl class="kv" id="company-kv"></dl>
+          <p class="callout">{{info.regCallout}}</p>
+        </section>
+
+        <section class="info-block" id="terms">
+          <h2>{{info.terms}}</h2>
+          <p>{{info.termsP}}</p>
+          <div id="terms-list"></div>
+          <h3 style="margin-top:36px">{{info.howTitle}}</h3>
+          <p style="margin-top:12px">{{info.howP}}</p>
+          <p class="callout">{{info.formula}}</p>
+        </section>
+
+        <section class="info-block" id="reports">
+          <h2>{{info.reports}}</h2>
+          <ul class="reports" id="reports-list"></ul>
+        </section>
+
+        <section class="info-block" id="rights">
+          <h2>{{info.rights}}</h2>
+          <p>{{info.rightsIntro}}</p>
+          <ul>
+            <li>{{info.r1}}</li>
+            <li>{{info.r2}}</li>
+            <li>{{info.r3}}</li>
+            <li>{{info.r4}}</li>
+            <li>{{info.r5}}</li>
+            <li>{{info.r6}}</li>
+          </ul>
+        </section>
+
+        <section class="info-block" id="complaints">
+          <h2>{{info.complaints}}</h2>
+          <ol>
+            <li>{{info.c1}}</li>
+            <li>{{info.c2}}</li>
+            <li id="complaint-days">{{info.c3}}</li>
+          </ol>
+          <dl class="kv" id="complaint-contact" style="margin-top:20px"></dl>
+          <p class="callout">{{info.escalate}}</p>
+        </section>
+
+        <section class="info-block" id="responsible">
+          <h2>{{info.responsible}}</h2>
+          <ul>
+            <li>{{info.resp1}}</li>
+            <li>{{info.resp2}}</li>
+            <li>{{info.resp3}}</li>
+            <li>{{info.resp4}}</li>
+            <li>{{info.resp5}}</li>
+          </ul>
+        </section>
+
+        <section class="info-block" id="privacy">
+          <h2>{{info.privacy}}</h2>
+          <p>{{info.priv1}}</p>
+          <p>{{info.priv2}}</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--#include footer-->
+<script>
+  loadSettings().then((raw) => {
+    const s = localize(raw), c = s.company, products = s.products;
+    const kv = (rows) => rows.map(([k, v]) => `<div><dt>${T(k)}</dt>${v ? `<dd>${v}</dd>` : `<dd class="ask">${T('js.kv.soon')}</dd>`}</div>`).join('');
+
+    document.getElementById('company-kv').innerHTML = kv([
+      ['js.kv.name', esc(c.name)],
+      ['js.kv.regNo', esc(c.regNo)],
+      ['js.kv.licenseNo', esc(c.licenseNo)],
+      ['js.kv.licenseDate', esc(c.licenseDate)],
+      ['js.kv.activities', esc(c.activities)],
+      ['js.kv.regulator', T('js.kv.regulatorVal')],
+      ['js.kv.address', esc(c.address)],
+    ]);
+
+    document.getElementById('terms-list').innerHTML = PRODUCTS.map((key) => `
+      <h3 style="margin:28px 0 10px">${T('js.pl.' + key)}</h3>
+      <dl class="terms">${termsHtml(products[key])}</dl>`).join('');
+
+    const reports = raw.reports || [];
+    document.getElementById('reports-list').innerHTML = reports.length
+      ? reports.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener"><span lang="mn">${esc(r.title)}</span><small>PDF</small></a></li>`).join('')
+      : `<li class="empty">${T('js.reports.empty')}</li>`;
+
+    if (has(raw.complaintDays)) {
+      document.getElementById('complaint-days').textContent = T('js.info.c3days', { n: raw.complaintDays });
+    }
+    document.getElementById('complaint-contact').innerHTML = contactHtml({ phone: c.phone, email: c.email, address: c.address });
+  });
+</script>
+</body>
+</html>

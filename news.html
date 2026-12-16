@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+<title>{{meta.news.title}}</title>
+<meta name="description" content="{{meta.news.desc}}">
+<!--#include head-->
+</head>
+<body>
+
+<!--#include header-->
+
+<main>
+  <!-- Жагсаалт -->
+  <section class="section" id="list-view" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h1 style="font-size:clamp(29px,3.6vw,40px)">{{news.title}}</h1>
+        <p>{{news.sub}}</p>
+      </div>
+      <p class="lang-note" id="news-note" hidden></p>
+      <div class="news news-all" id="news-list"><p class="empty">{{news.loading}}</p></div>
+    </div>
+  </section>
+
+  <!-- Дэлгэрэнгүй -->
+  <section class="section" id="article-view" hidden>
+    <div class="wrap">
+      <article class="article" id="article"><p class="empty">{{news.loading}}</p></article>
+    </div>
+  </section>
+</main>
+
+<!--#include footer-->
+<script>
+  const id = new URLSearchParams(location.search).get('id');
+  if (!id) {
+    document.getElementById('list-view').hidden = false;
+    loadNewsAll(document.getElementById('news-list'));
+  } else {
+    document.getElementById('article-view').hidden = false;
+    const el = document.getElementById('article');
+    const back = `<a href="${BASE}/news" class="back">${T('js.news.back')}</a>`;
+    fetch('/api/news/' + encodeURIComponent(id))
+      .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+      .then((n) => {
+        document.title = n.title + ' — ' + T('js.brand');
+        el.innerHTML = `${back}
+          <div class="meta"><span class="cat">${esc(n.category)}</span><time datetime="${esc(n.date)}">${esc(n.date)}</time></div>
+          <h1 lang="${esc(n.lang || 'mn')}">${esc(n.title)}</h1>
+          ${n.image ? `<img class="cover" src="${esc(n.image)}" alt="">` : ''}
+          <div class="content" lang="${esc(n.lang || 'mn')}">${bodyToHtml(n.body)}</div>`;
+      })
+      .catch(() => {
+        el.innerHTML = `${back}<h1>${T('js.news.notFound')}</h1><p class="lead" style="margin-top:16px">${T('js.news.notFoundSub')}</p>`;
+      });
+  }
+</script>
+</body>
+</html>

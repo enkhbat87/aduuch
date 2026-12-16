@@ -1,0 +1,20 @@
+<header class="site-head">
+  <div class="wrap">
+  <div class="head-bar">
+    <a href="{{base}}/" class="logo" aria-label="{{brand.home}}"><img src="/img/logo.png" alt="{{brand}}" width="190" height="40"></a>
+    <nav class="site-nav" id="menu" aria-label="{{nav.aria}}">
+      <ul>
+        <li><a href="{{base}}/#loans">{{nav.loans}}</a></li>
+        <li hidden><a href="{{base}}/#calc" data-needs-rate>{{nav.calc}}</a></li>
+        <li><a href="{{base}}/#faq">{{nav.faq}}</a></li>
+        <li><a href="{{base}}/news"{{cur.news}}>{{nav.news}}</a></li>
+        <li><a href="{{base}}/info"{{cur.info}}>{{nav.info}}</a></li>
+        <li><a href="{{base}}/#contact">{{nav.contact}}</a></li>
+      </ul>
+    </nav>
+    {{langSwitch}}
+    <a href="{{base}}/#apply" class="btn btn-primary">{{cta.apply}}</a>
+    <button class="burger" aria-label="{{nav.open}}" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  </div>
+</header>

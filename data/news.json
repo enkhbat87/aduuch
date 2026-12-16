@@ -1,0 +1,41 @@
+[
+  {
+    "id": "seed000001",
+    "title": "Э.Анар: Монгол Улсад Google Pay төлбөрийн ...",
+    "category": "Мэдээ",
+    "date": "2026-01-19",
+    "excerpt": "",
+    "body": "Мэдээний дэлгэрэнгүй агуулгыг админ хэсгээс (/admin) засаж оруулна уу.",
+    "image": "/uploads/5dc3d3f093a6d1f7df133f73.jpg",
+    "published": true,
+    "createdAt": 1,
+    "lang": "mn",
+    "updatedAt": 1797355623167
+  },
+  {
+    "id": "seed000002",
+    "title": "Б.Баярдаваа: Инфляцыг 2027 оноос 5 хувьд ...",
+    "category": "Эдийн засаг",
+    "date": "2024-08-12",
+    "excerpt": "",
+    "body": "Мэдээний дэлгэрэнгүй агуулгыг админ хэсгээс (/admin) засаж оруулна уу.",
+    "image": "/uploads/78e1eaed9302b3328b273ccc.png",
+    "published": true,
+    "createdAt": 2,
+    "lang": "mn",
+    "updatedAt": 1797355645955
+  },
+  {
+    "id": "seed000003",
+    "title": "Алтны үнийн өсөлт тогтвортой хадгалагдаж, 3000 ...",
+    "category": "Зах зээл",
+    "date": "2024-08-12",
+    "excerpt": "",
+    "body": "Мэдээний дэлгэрэнгүй агуулгыг админ хэсгээс (/admin) засаж оруулна уу.",
+    "image": "/uploads/fb315a77e575d319cde8b5d7.jpg",
+    "published": true,
+    "createdAt": 3,
+    "lang": "mn",
+    "updatedAt": 1797355632918
+  }
+]

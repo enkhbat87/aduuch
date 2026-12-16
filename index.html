@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+<title>{{meta.home.title}}</title>
+<meta name="description" content="{{meta.home.desc}}">
+<!--#include head-->
+</head>
+<body>
+
+<!--#include header-->
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero"{{style.hero}}>
+  <div class="wrap">
+    <h1>{{hero.h1}}</h1>
+    <p class="lead">{{hero.lead}}</p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn btn-primary">{{cta.apply}}</a>
+      <a href="#loans" class="btn btn-line">{{nav.loans}}</a>
+    </div>
+    <div class="hero-cards">
+      <a class="hcard" href="#loan-car"><img src="{{img.car}}" alt="" loading="eager"><span class="hcard-label"><b>{{loans.car.title}}</b><small>{{hero.cardSub}}</small></span></a>
+      <a class="hcard is-main" href="#loan-phone">{{media.phone}}<span class="hcard-label"><b>{{loans.phone.title}}</b><small>{{hero.cardSub}}</small></span></a>
+      <a class="hcard" href="#loan-home"><img src="{{img.realestate}}" alt="" loading="eager"><span class="hcard-label"><b>{{loans.home.title}}</b><small>{{hero.cardSub}}</small></span></a>
+    </div>
+  </div>
+{{heroCredit}}
+</section>
+
+<!-- APPLY -->
+<section class="section apply-sec">
+  <div class="wrap">
+    <div class="apply-card" id="apply">
+      <div class="apply-info">
+        <h2>{{apply.title}}</h2>
+        <div class="clock" aria-live="polite">
+          <p class="clock-text" id="clock-text">{{apply.clockDefault}}</p>
+          <div class="day" aria-hidden="true">
+            <div class="day-track"><div class="day-window" id="day-window"></div></div>
+            <div class="day-now" id="day-now" hidden></div>
+            <div class="day-hours">{{sched.ticks}}</div>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>{{hero.fee}}</dt><dd>0%</dd></div>
+          <div><dt>{{hero.decision}}</dt><dd>{{hero.decisionVal}}</dd></div>
+          <div><dt>{{hero.hours}}</dt><dd class="num">{{sched.short}}</dd></div>
+        </dl>
+      </div>
+      <div class="apply-form">
+        <form class="form" id="apply-form">
+          <fieldset>
+            <legend>{{apply.collateral}}</legend>
+            <div class="seg">
+              <input type="radio" name="type" id="t-car" value="car" checked><label for="t-car">{{apply.car}}</label>
+              <input type="radio" name="type" id="t-phone" value="phone"><label for="t-phone">{{apply.phone}}</label>
+              <input type="radio" name="type" id="t-home" value="realestate"><label for="t-home">{{apply.home}}</label>
+            </div>
+          </fieldset>
+          <div>
+            <label for="a-amount">{{apply.amount}}</label>
+            <input id="a-amount" name="amount" inputmode="numeric" autocomplete="off" placeholder="5,000,000">
+          </div>
+          <div class="row">
+            <div>
+              <label for="a-name">{{apply.name}}</label>
+              <input id="a-name" name="name" required autocomplete="given-name">
+            </div>
+            <div>
+              <label for="a-phone">{{apply.phoneLabel}}</label>
+              <input id="a-phone" name="phone" type="tel" required pattern="[0-9 +]{8,}" autocomplete="tel" placeholder="9911 1234">
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">{{apply.submit}}</button>
+          <p class="form-err" role="alert" hidden></p>
+          <p class="form-ok" role="status"></p>
+          <p class="note">{{apply.note}}</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOANS -->
+<section class="section section-alt" id="loans">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{nav.loans}}</h2>
+      <p>{{loans.sub}}</p>
+    </div>
+    <div class="loans">
+      <article class="loan" id="loan-car">
+        <div class="loan-media"><img src="{{img.car}}" alt="{{loans.car.alt}}" loading="lazy"></div>
+        <div>
+          <h3>{{loans.car.title}}</h3>
+          <p>{{loans.car.desc}}</p>
+          <details class="docs"><summary>{{loans.docs}}</summary><ul data-docs="car"><li>{{common.loading}}</li></ul></details>
+        </div>
+        <dl class="terms" data-terms="car"></dl>
+        <a href="#apply" class="btn btn-line" data-type="t-car">{{loans.apply}}</a>
+      </article>
+      <article class="loan" id="loan-phone">
+        <div class="loan-media">{{media.phone}}</div>
+        <div>
+          <h3>{{loans.phone.title}}</h3>
+          <p>{{loans.phone.desc}}</p>
+          <details class="docs"><summary>{{loans.docs}}</summary><ul data-docs="phone"><li>{{common.loading}}</li></ul></details>
+        </div>
+        <dl class="terms" data-terms="phone"></dl>
+        <a href="#apply" class="btn btn-line" data-type="t-phone">{{loans.apply}}</a>
+      </article>
+      <article class="loan" id="loan-home">
+        <div class="loan-media"><img src="{{img.realestate}}" alt="{{loans.home.alt}}" loading="lazy"></div>
+        <div>
+          <h3>{{loans.home.title}}</h3>
+          <p>{{loans.home.desc}}</p>
+          <details class="docs"><summary>{{loans.docs}}</summary><ul data-docs="realestate"><li>{{common.loading}}</li></ul></details>
+        </div>
+        <dl class="terms" data-terms="realestate"></dl>
+        <a href="#apply" class="btn btn-line" data-type="t-home">{{loans.apply}}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section" id="calc" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{calc.title}}</h2>
+      <p>{{calc.sub}}</p>
+    </div>
+    <div class="calc">
+      <form class="form calc-in" id="calc-form" onsubmit="return false">
+        <fieldset>
+          <legend>{{apply.collateral}}</legend>
+          <div class="seg" id="calc-seg"></div>
+        </fieldset>
+        <div>
+          <div class="range-row"><label for="calc-amount">{{calc.amount}}</label><output id="calc-amount-out" for="calc-amount"></output></div>
+          <input type="range" id="calc-amount" min="500000" max="100000000" step="500000" value="5000000">
+        </div>
+        <div>
+          <div class="range-row"><label for="calc-term">{{calc.term}}</label><output id="calc-term-out" for="calc-term"></output></div>
+          <input type="range" id="calc-term" min="1" max="24" step="1" value="6">
+        </div>
+        <div>
+          <div class="range-row"><label for="calc-rate">{{calc.rate}}</label><output id="calc-rate-out" for="calc-rate"></output></div>
+          <input type="range" id="calc-rate" min="1" max="4" step="0.1" value="3">
+        </div>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <span>{{calc.monthly}}</span>
+        <div class="big" id="calc-monthly">—</div>
+        <dl>
+          <div><dt>{{calc.total}}</dt><dd id="calc-total">—</dd></div>
+          <div><dt>{{calc.interest}}</dt><dd id="calc-interest">—</dd></div>
+          <div><dt>{{calc.annual}}</dt><dd id="calc-annual">—</dd></div>
+          <div><dt>{{calc.fee}}</dt><dd>0 ₮</dd></div>
+        </dl>
+        <p class="fine">{{calc.fine}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-ruled" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{process.title}}</h2>
+      <p>{{process.sub}}</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>{{process.s1.t}}</h3><p>{{process.s1.d}}</p><span class="when">{{process.s1.w}}</span></li>
+      <li class="step is-key"><h3>{{process.s2.t}}</h3><p>{{process.s2.d}}</p><span class="when">{{process.s2.w}}</span></li>
+      <li class="step"><h3>{{process.s3.t}}</h3><p>{{process.s3.d}}</p></li>
+      <li class="step"><h3>{{process.s4.t}}</h3><p>{{process.s4.d}}</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-alt" id="about">
+  <div class="wrap about">
+    <figure class="about-photo">
+      <img src="{{img.about}}" alt="{{about.photoAlt}}" loading="lazy">
+      <figcaption><b>{{hero.decisionVal}}</b>{{about.badgeText}}</figcaption>
+    </figure>
+    <div class="about-text">
+      <h2>{{brand.llc}}</h2>
+      <p>{{about.p1}}</p>
+      <p>{{about.p2}}</p>
+      <dl class="pillars">
+        <div><dt>{{about.k1.t}}</dt><dd>{{about.k1.d}}</dd></div>
+        <div><dt>{{about.k2.t}}</dt><dd>{{about.k2.d}}</dd></div>
+        <div><dt>{{about.k3.t}}</dt><dd>{{about.k3.d}}</dd></div>
+        <div><dt>{{about.k4.t}}</dt><dd>{{about.k4.d}}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{news.title}}</h2>
+      <p>{{news.sub}}</p>
+    </div>
+    <p class="lang-note" id="news-note" hidden></p>
+    <div class="news" id="news-list"><p class="empty">{{news.loading}}</p></div>
+    <div class="news-more"><a href="{{base}}/news" class="btn btn-line">{{news.all}}</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt" id="faq" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{faq.title}}</h2>
+      <p>{{faq.sub}}</p>
+    </div>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- PHOTO CTA -->
+<section class="section band-sec" aria-label="{{apply.title}}">
+  <div class="wrap">
+    <div class="photo-band"{{style.band}}>
+      <h2>{{band.title}}</h2>
+      <p>{{band.text}}</p>
+      <a href="#apply" class="btn btn-primary">{{cta.apply}}</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap contact">
+    <div class="contact-info">
+      <h2>{{nav.contact}}</h2>
+      <dl id="contact-dl"></dl>
+    </div>
+    <div class="form-box">
+      <h3>{{contact.formTitle}}</h3>
+      <p class="sub">{{contact.formSub}}</p>
+      <form class="form" id="contact-form">
+        <div class="row">
+          <div><label for="c-name">{{apply.name}}</label><input id="c-name" name="name" required autocomplete="name"></div>
+          <div><label for="c-phone">{{apply.phoneLabel}}</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        </div>
+        <div><label for="c-msg">{{contact.msg}}</label><textarea id="c-msg" name="message" rows="4"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-primary" type="submit">{{contact.submit}}</button>
+        <p class="form-err" role="alert" hidden></p>
+        <p class="form-ok" role="status">{{contact.ok}}</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!--#include footer-->
+<script src="/js/home.js"></script>
+</body>
+</html>

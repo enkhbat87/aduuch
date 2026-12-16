@@ -1,0 +1,266 @@
+{
+  "company": {
+    "name": "Адууч Бродерс ХХК",
+    "regNo": "8433143",
+    "licenseNo": "",
+    "licenseDate": "",
+    "activities": "Зээл олгох",
+    "address": "Улаанбаатар, Сүхбаатар, 1-р хороо, чингисийн өргөн чөлөө, 8/1, Гурван гал оффис, 4 давхар 411 тоот",
+    "phone": "85017062",
+    "email": "info@aduuch.mn",
+    "hours": "",
+    "facebook": "https://www.facebook.com/profile.php?id=61571790715355"
+  },
+  "products": {
+    "car": {
+      "rateMin": null,
+      "rateMax": null,
+      "termMax": null,
+      "maxAmount": null,
+      "ltv": null,
+      "documents": [
+        "Иргэний үнэмлэх",
+        "Тээврийн хэрэгслийн гэрчилгээ (өөрийн нэр дээр)",
+        "Барьцаалах авто машин (үнэлгээнд үзүүлэх)"
+      ]
+    },
+    "phone": {
+      "rateMin": null,
+      "rateMax": null,
+      "termMax": null,
+      "maxAmount": null,
+      "ltv": null,
+      "documents": [
+        "Иргэний үнэмлэх",
+        "Дугаар өөрийн нэр дээр бүртгэлтэйг нотлох баримт (операторын гэрээ)"
+      ]
+    },
+    "realestate": {
+      "rateMin": null,
+      "rateMax": null,
+      "termMax": null,
+      "maxAmount": 500000000,
+      "ltv": null,
+      "documents": [
+        "Иргэний үнэмлэх",
+        "Үл хөдлөх эд хөрөнгийн гэрчилгээ",
+        "Улсын бүртгэлийн лавлагаа",
+        "Хамтран өмчлөгчдийн зөвшөөрөл (байгаа бол)"
+      ]
+    }
+  },
+  "complaintDays": null,
+  "faq": [
+    {
+      "q": "Зээлийн шимтгэл үнэхээр авдаггүй юу?",
+      "a": "Тийм, зээл олгохдоо шимтгэл авдаггүй. Зээлийн хүү болон жилийн бодит хүүг гэрээ байгуулахаас өмнө танд бичгээр мэдэгдэнэ."
+    },
+    {
+      "q": "Хүсэлт хэр удаан шийдэгдэх вэ?",
+      "a": "Ажлын цагаар ирсэн хүсэлтийг 60 минутанд шийдвэрлэж, таны утсаар холбогдон мэдэгдэнэ. Ажлын цагаас гадуур ирсэн хүсэлтийг дараагийн ажлын өдрийн эхэнд шийднэ."
+    },
+    {
+      "q": "Хэр хэмжээний зээл авч болох вэ?",
+      "a": "Зээлийн хэмжээг барьцаа хөрөнгийн үнэлгээнд үндэслэн тогтооно. Үнэлгээг хүсэлт хүлээн авсны дараа хийнэ."
+    },
+    {
+      "q": "Хүсэлтээ хаанаас өгөх вэ?",
+      "a": "Энэ сайтын «Зээлийн хүсэлт» маягтаар онлайнаар илгээнэ эсвэл манай салбарт биечлэн ирж болно."
+    }
+  ],
+  "i18n": {
+    "en": {
+      "company": {
+        "name": "Aduuch Brothers LLC",
+        "address": "",
+        "hours": "",
+        "activities": "Lending"
+      },
+      "documents": {
+        "car": [
+          "ID card",
+          "Vehicle registration certificate (in your name)",
+          "The car itself, for valuation"
+        ],
+        "phone": [
+          "ID card",
+          "Proof that the number is registered in your name (operator contract)"
+        ],
+        "realestate": [
+          "ID card",
+          "Property ownership certificate",
+          "State registry statement",
+          "Consent of co-owners (if any)"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Do you really charge no fees?",
+          "a": "Yes. We charge no fee for issuing a loan. You’ll get the interest rate and effective annual rate in writing before you sign."
+        },
+        {
+          "q": "How long does a decision take?",
+          "a": "Applications received during office hours are decided within 60 minutes, and we call you with the result. Applications received outside office hours are decided at the start of the next working day."
+        },
+        {
+          "q": "How much can I borrow?",
+          "a": "The amount depends on the valuation of your collateral, which we carry out after receiving your application."
+        },
+        {
+          "q": "How do I apply?",
+          "a": "Send the loan application form on this site, or visit our office in person."
+        }
+      ]
+    },
+    "ko": {
+      "company": {
+        "name": "Aduuch Brothers LLC",
+        "address": "",
+        "hours": "",
+        "activities": "대출"
+      },
+      "documents": {
+        "car": [
+          "신분증",
+          "자동차 등록증 (본인 명의)",
+          "평가를 위한 담보 차량"
+        ],
+        "phone": [
+          "신분증",
+          "본인 명의 번호임을 증명하는 서류 (통신사 계약서)"
+        ],
+        "realestate": [
+          "신분증",
+          "부동산 소유 증명서",
+          "국가 등기부 조회서",
+          "공동 소유자의 동의서 (해당 시)"
+        ]
+      },
+      "faq": [
+        {
+          "q": "정말 수수료가 없나요?",
+          "a": "네. 대출 시 수수료를 받지 않습니다. 이율과 실질 연이율은 계약 전에 서면으로 안내해 드립니다."
+        },
+        {
+          "q": "심사는 얼마나 걸리나요?",
+          "a": "영업시간 중 접수된 신청은 60분 안에 결정하고 전화로 결과를 알려 드립니다. 영업시간 외 신청은 다음 영업일 업무 시작 시 결정합니다."
+        },
+        {
+          "q": "얼마까지 빌릴 수 있나요?",
+          "a": "대출 금액은 담보 평가에 따라 정해지며, 평가는 신청 접수 후 진행합니다."
+        },
+        {
+          "q": "어떻게 신청하나요?",
+          "a": "이 사이트의 대출 신청 양식을 보내시거나 사무실을 직접 방문하시면 됩니다."
+        }
+      ]
+    },
+    "ja": {
+      "company": {
+        "name": "Aduuch Brothers LLC",
+        "address": "",
+        "hours": "",
+        "activities": "融資"
+      },
+      "documents": {
+        "car": [
+          "身分証明書",
+          "自動車登録証（ご本人名義）",
+          "査定用の担保車両"
+        ],
+        "phone": [
+          "身分証明書",
+          "番号がご本人名義であることを示す書類（通信事業者との契約書）"
+        ],
+        "realestate": [
+          "身分証明書",
+          "不動産所有権証明書",
+          "国家登記簿の証明書",
+          "共有者の同意書（該当する場合）"
+        ]
+      },
+      "faq": [
+        {
+          "q": "本当に手数料はかからないのですか？",
+          "a": "はい、融資の手数料はいただきません。金利と実質年率は契約前に書面でお知らせします。"
+        },
+        {
+          "q": "審査にはどれくらいかかりますか？",
+          "a": "営業時間内のお申し込みは60分以内に審査し、結果をお電話でお知らせします。営業時間外のお申し込みは翌営業日の始業時に審査します。"
+        },
+        {
+          "q": "いくらまで借りられますか？",
+          "a": "融資額は担保の査定額によって決まります。査定はお申し込みの受付後に行います。"
+        },
+        {
+          "q": "どうやって申し込めますか？",
+          "a": "当サイトのお申し込みフォームから送信いただくか、窓口に直接お越しください。"
+        }
+      ]
+    },
+    "zh": {
+      "company": {
+        "name": "Aduuch Brothers LLC",
+        "address": "",
+        "hours": "",
+        "activities": "贷款"
+      },
+      "documents": {
+        "car": [
+          "身份证",
+          "机动车登记证（本人名下）",
+          "用于评估的抵押车辆"
+        ],
+        "phone": [
+          "身份证",
+          "号码登记在本人名下的证明（运营商合同）"
+        ],
+        "realestate": [
+          "身份证",
+          "不动产所有权证书",
+          "国家登记机关出具的证明",
+          "共有人同意书（如有）"
+        ]
+      },
+      "faq": [
+        {
+          "q": "真的不收手续费吗？",
+          "a": "是的，放款时不收取手续费。利率和实际年利率会在签约前以书面形式告知您。"
+        },
+        {
+          "q": "审批需要多长时间？",
+          "a": "营业时间内收到的申请将在60分钟内完成审批，并致电告知结果。营业时间外收到的申请将在下一个工作日开始时处理。"
+        },
+        {
+          "q": "可以借多少？",
+          "a": "贷款金额根据抵押物评估结果确定，评估在受理申请后进行。"
+        },
+        {
+          "q": "如何申请？",
+          "a": "通过本网站的贷款申请表在线提交，或亲临我们的办公室。"
+        }
+      ]
+    }
+  },
+  "schedule": {
+    "open": "08:00",
+    "close": "17:00",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "images": {
+    "hero": "",
+    "car": "",
+    "phone": "",
+    "realestate": "",
+    "about": "",
+    "band": ""
+  },
+  "reports": [],
+  "updatedAt": 1797356337680
+}
