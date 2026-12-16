@@ -9,8 +9,12 @@ const crypto = require('node:crypto');
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
-const DATA_FILE = path.join(ROOT, 'data', 'news.json');
-const UPLOAD_DIR = path.join(ROOT, 'uploads');
+// Өгөгдөл (data/, uploads/) хадгалах хавтас. Render зэрэг хостинг дээр байнгын дискний замыг
+// STORAGE_DIR-ээр өгнө (ж: /var/data). Өгөөгүй бол кодын хавтсанд хадгална.
+const STORAGE = process.env.STORAGE_DIR ? path.resolve(process.env.STORAGE_DIR) : ROOT;
+const DATA_DIR = path.join(STORAGE, 'data');
+const DATA_FILE = path.join(DATA_DIR, 'news.json');
+const UPLOAD_DIR = path.join(STORAGE, 'uploads');
 const MAX_JSON = 14 * 1024 * 1024; // файл base64-ээр ирдэг: ~10MB PDF / зураг
 const SESSION_TTL = 12 * 60 * 60 * 1000;
 const LANG_CODES = ['mn', 'en', 'ko', 'ja', 'zh'];
@@ -20,8 +24,23 @@ if (!ADMIN_PASSWORD) {
   process.exit(1);
 }
 
-fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
+fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
+// Шинэ (хоосон) дискэнд repo-д байгаа анхны мэдээ, тохиргоо, зургийг хуулна. Байгаа файлыг дарахгүй.
+if (STORAGE !== ROOT) {
+  const seed = (from, to) => {
+    let names = [];
+    try { names = fs.readdirSync(from); } catch { return; }
+    for (const n of names) {
+      if (n === 'requests.json' || n.endsWith('.tmp')) continue;
+      const dst = path.join(to, n);
+      if (!fs.existsSync(dst) && fs.statSync(path.join(from, n)).isFile()) fs.copyFileSync(path.join(from, n), dst);
+    }
+  };
+  seed(path.join(ROOT, 'data'), DATA_DIR);
+  seed(path.join(ROOT, 'uploads'), UPLOAD_DIR);
+}
 
 // ---------- Мэдээний сан (JSON файл) ----------
 let news = [];
@@ -60,7 +79,7 @@ function clean(input) {
 }
 
 // ---------- Компанийн мэдээлэл, зээлийн нөхцөл (JSON файл) ----------
-const SETTINGS_FILE = path.join(ROOT, 'data', 'settings.json');
+const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 const PRODUCT_KEYS = ['car', 'phone', 'realestate'];
 let settings = {};
 try { settings = JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8')); } catch { settings = {}; }
@@ -174,7 +193,7 @@ function cleanSettings(input) {
 }
 
 // ---------- Зээлийн хүсэлт, зурвас (харилцагчийн хувийн мэдээлэл — зөвхөн админд) ----------
-const REQ_FILE = path.join(ROOT, 'data', 'requests.json');
+const REQ_FILE = path.join(DATA_DIR, 'requests.json');
 const REQ_STATUSES = ['new', 'contacted', 'closed'];
 let requests = [];
 try { requests = JSON.parse(fs.readFileSync(REQ_FILE, 'utf8')); } catch { requests = []; }
@@ -527,8 +546,10 @@ async function serveStatic(req, res, url) {
     if (!PUBLIC_DIRS.includes(decoded.split('/')[0])) throw new HttpError(404, 'Олдсонгүй');
     rel = decoded;
   }
-  const file = path.resolve(ROOT, rel);
-  if (!file.startsWith(ROOT + path.sep)) throw new HttpError(404, 'Олдсонгүй');
+  // uploads/ нь өгөгдлийн хавтсанд (STORAGE) байдаг, бусад нь кодын хавтсанд
+  const base = rel.startsWith('uploads/') ? STORAGE : ROOT;
+  const file = path.resolve(base, rel);
+  if (!file.startsWith(base + path.sep)) throw new HttpError(404, 'Олдсонгүй');
   let stat;
   try { stat = await fsp.stat(file); } catch { throw new HttpError(404, 'Олдсонгүй'); }
   if (!stat.isFile()) throw new HttpError(404, 'Олдсонгүй');

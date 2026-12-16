@@ -1,0 +1,29 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Render → New → Blueprint → энэ repo-г сонгоход доорх тохиргоогоор сайт үүснэ.
+services:
+  - type: web
+    name: aduuch
+    runtime: node
+    region: singapore        # Монголд хамгийн ойр
+    plan: starter            # Байнгын диск зөвхөн төлбөртэй багцад ажилладаг
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    autoDeploy: true         # GitHub-д push хийх бүрт шинэчлэгдэнэ
+    disk:
+      name: aduuch-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: STORAGE_DIR     # мэдээ, тохиргоо, хүсэлт, зургууд энд хадгалагдана
+        value: /var/data
+      - key: TRUST_PROXY     # Render-ийн proxy-гийн ард жинхэнэ IP-г танина
+        value: "1"
+      - key: ADMIN_PASSWORD  # Render дээр өөрөө оруулна
+        sync: false
+      - key: SITE_URL        # ж: https://aduuch.onrender.com эсвэл өөрийн домэйн
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
