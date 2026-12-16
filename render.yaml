@@ -1,22 +1,30 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
 # Render → New → Blueprint → энэ repo-г сонгоход доорх тохиргоогоор сайт үүснэ.
+#
+# Одоо: ҮНЭГҮЙ багц (захиалагчид үзүүлэх демо).
+#  - 15 минут хандалтгүй бол унтаж, дараагийн нээлт ~1 минут удаан ачаална.
+#  - Диск байхгүй: сервер дахин асах / шинэчлэгдэх бүрт админаас оруулсан мэдээ,
+#    хүсэлт, зураг устаж, repo-д байгаа анхны өгөгдөл рүүгээ буцна.
+#
+# Жинхэнэ сайт болгохдоо: plan-ийг starter болгож, доорх disk болон STORAGE_DIR-ийн
+# тайлбар тэмдгийг (#) арилгана.
 services:
   - type: web
     name: aduuch
     runtime: node
     region: singapore        # Монголд хамгийн ойр
-    plan: starter            # Байнгын диск зөвхөн төлбөртэй багцад ажилладаг
+    plan: free
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /
     autoDeploy: true         # GitHub-д push хийх бүрт шинэчлэгдэнэ
-    disk:
-      name: aduuch-data
-      mountPath: /var/data
-      sizeGB: 1
+    # disk:
+    #   name: aduuch-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
     envVars:
-      - key: STORAGE_DIR     # мэдээ, тохиргоо, хүсэлт, зургууд энд хадгалагдана
-        value: /var/data
+      # - key: STORAGE_DIR   # мэдээ, тохиргоо, хүсэлт, зургууд энд хадгалагдана
+      #   value: /var/data
       - key: TRUST_PROXY     # Render-ийн proxy-гийн ард жинхэнэ IP-г танина
         value: "1"
       - key: ADMIN_PASSWORD  # Render дээр өөрөө оруулна
