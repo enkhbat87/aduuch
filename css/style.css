@@ -56,10 +56,10 @@ h3{font-size:19px;line-height:1.3;font-weight:750;letter-spacing:-.01em}
 .site-nav a{font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
 .site-nav a:hover,.site-nav a[aria-current]{color:var(--red)}
 /* Байнга харагдах утас: том дэлгэцэд дугаартай, жижиг дэлгэцэд зөвхөн дүрс (дарахад залгана) */
-.head-phone{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 12px;border-radius:14px;background:var(--red-soft);color:var(--red-dark);font-weight:800;font-size:15px;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
-.head-phone:hover{background:#FADADB}
-.head-phone svg{flex:none}
-@media (min-width:1241px){.site-head .head-phone+.lang-switch{margin-left:-24px}}
+.head-phone{display:flex;align-items:center;gap:12px;height:44px;color:var(--dark);font-weight:800;font-size:28px;letter-spacing:-.01em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none;transition:color .15s}
+.head-phone svg{flex:none;color:var(--ink)}
+.head-phone:hover,.head-phone:hover svg{color:var(--red)}
+@media (min-width:1241px){.site-head .head-phone+.lang-switch{margin-left:-12px}}
 
 /* Language switcher: square icon button */
 .lang-switch{position:relative}
@@ -353,7 +353,8 @@ html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
   .site-head{padding-top:10px}
   .head-bar{height:64px;padding:0 10px 0 16px;border-radius:20px}
   .logo img{height:40px}
-  .head-phone{width:44px;padding:0;justify-content:center}
+  .head-phone{width:44px;justify-content:center;border:1px solid #DCDCE2;border-radius:14px}
+  .head-phone svg{width:22px;height:22px}
   .head-phone span{display:none}
   .section{padding:64px 0}
   .section-head{margin-bottom:36px}

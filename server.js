@@ -422,16 +422,17 @@ const LANGS = {
 };
 // Хэлний сонголтын далбаа (англи хэлэнд Их Британийн далбаа). alt хоосон: хэлний нэр хажууд нь бичигдсэн
 const flagImg = (l) => `<img class="flag flag-${LANGS[l].flag}" src="/img/flags/${LANGS[l].flag}.svg" alt="" width="24" height="16">`;
-// Толгойн цэсэнд байнга харагдах утас (админы "Компанийн мэдээлэл" → Утас). 8 оронтой бол 4+4 хэлбэрээр.
+// Толгойн цэсэнд байнга харагдах утас (админы "Компанийн мэдээлэл" → Утас). 8 оронтой бол 8501-7062 хэлбэрээр.
 // Гадаад хэлний хувилбарт Монголын улсын код (+976)-ыг нэмж харуулна (гадаадаас залгахад хэрэгтэй).
 function headPhone(dict, lang) {
   const raw = String((settings.company && settings.company.phone) || '').trim();
   let tel = raw.replace(/[^\d+]/g, '');
   if (!tel) return '';
-  let shown = /^\d{8}$/.test(raw) ? raw.slice(0, 4) + ' ' + raw.slice(4) : raw;
+  let shown = /^\d{8}$/.test(raw) ? raw.slice(0, 4) + '-' + raw.slice(4) : raw;
   if (lang !== 'mn' && /^\d{8}$/.test(tel)) { tel = '+976' + tel; shown = '+976 ' + shown; }
   return `<a class="head-phone" href="tel:${attr(tel)}" aria-label="${attr(dict['js.c.phone'] + ': ' + shown)}">`
-    + '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
+    // Ярьж буй утасны дүрс (Material Icons "phone_in_talk", Apache 2.0)
+    + '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"/></svg>'
     + `<span>${attr(shown)}</span></a>`;
 }
 const PAGE_ROUTES = { '/': 'home', '/index.html': 'home', '/news': 'news', '/news.html': 'news', '/info': 'info', '/info.html': 'info' };
