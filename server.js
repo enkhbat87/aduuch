@@ -557,7 +557,8 @@ async function serveStatic(req, res, url) {
   res.writeHead(200, {
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Content-Length': stat.size,
-    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400',
+    // CSS/JS байнга өөрчлөгддөг тул хөтөч хуучныг нь хэрэглэхгүй байх ёстой
+    'Cache-Control': ['.html', '.css', '.js'].includes(ext) ? 'no-cache' : 'public, max-age=86400',
     'X-Content-Type-Options': 'nosniff',
   });
   if (req.method === 'HEAD') return res.end();

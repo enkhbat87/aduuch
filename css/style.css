@@ -52,11 +52,12 @@ h3{font-size:20px;line-height:1.3;font-weight:750;letter-spacing:-.01em}
 .site-nav ul{display:flex;gap:26px;list-style:none}
 .site-nav a{font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
 .site-nav a:hover,.site-nav a[aria-current]{color:var(--red)}
-.site-head .btn{padding:13px 20px}
+.site-head .btn{height:44px;padding:0 18px;font-size:14px;border-radius:14px}
+@media (min-width:1241px){.site-head .lang-switch+.btn{margin-left:-24px}}
 
 /* Language switcher: square icon button */
 .lang-switch{position:relative}
-.lang-switch summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;min-width:46px;padding:0 12px;border:1px solid #DCDCE2;border-radius:14px;font-weight:700;font-size:13.5px;color:var(--ink);background:#fff}
+.lang-switch summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:44px;padding:0 12px;border:1px solid #DCDCE2;border-radius:14px;font-weight:700;font-size:13.5px;color:var(--ink);background:#fff}
 .lang-switch summary::-webkit-details-marker{display:none}
 .lang-switch summary::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18'/%3E%3C/svg%3E") center/contain no-repeat}
 .lang-switch summary:hover,.lang-switch[open] summary{border-color:var(--ink)}
@@ -73,7 +74,7 @@ html:lang(zh-Hans) body{font-family:"Manrope","Noto Sans SC",system-ui,sans-seri
 html:lang(ko) :is(h1,h2,h3,h4,.facts dd,.calc-out .big),html:lang(ja) :is(h1,h2,h3,h4,.facts dd,.calc-out .big),html:lang(zh-Hans) :is(h1,h2,h3,h4,.facts dd,.calc-out .big){letter-spacing:0;line-height:1.3}
 html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
 
-.burger{display:none;background:#fff;border:1px solid #DCDCE2;border-radius:14px;cursor:pointer;width:46px;height:46px;padding:0 11px}
+.burger{display:none;background:#fff;border:1px solid #DCDCE2;border-radius:14px;cursor:pointer;width:44px;height:44px;padding:0 10px}
 .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px}
 
 /* Hero: centered headline over a washed-out photo, then three tall cards */
