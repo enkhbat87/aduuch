@@ -56,9 +56,9 @@ h3{font-size:19px;line-height:1.3;font-weight:750;letter-spacing:-.01em}
 .site-nav a{font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
 .site-nav a:hover,.site-nav a[aria-current]{color:var(--red)}
 /* Байнга харагдах утас: том дэлгэцэд дугаартай, жижиг дэлгэцэд зөвхөн дүрс (дарахад залгана) */
-.head-phone{display:flex;align-items:center;gap:12px;height:44px;color:var(--dark);font-weight:800;font-size:28px;letter-spacing:-.01em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none;transition:color .15s}
-.head-phone svg{flex:none;color:var(--ink)}
-.head-phone:hover,.head-phone:hover svg{color:var(--red)}
+.head-phone{display:flex;align-items:center;gap:12px;height:44px;color:var(--red-dark);font-weight:800;font-size:28px;letter-spacing:-.01em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none;transition:color .15s}
+.head-phone svg{flex:none;color:currentColor}
+.head-phone:hover{color:var(--red)}
 @media (min-width:1241px){.site-head .head-phone+.lang-switch{margin-left:-12px}}
 
 /* Language switcher: square icon button */
