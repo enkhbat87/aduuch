@@ -2,9 +2,9 @@
    Цайвар, агаартай суурь; хөвөх цэс; том бөөрөнхий картууд; брэндийн улаан өнгө */
 :root{
   --red:#D7191F; --red-dark:#B01318; --red-soft:#FDECEC;
-  /* Бараан дэвсгэр: логоны улааны гүн бор-улаан хувилбар, дээрх текстүүд дулаан өнгөтэй */
-  --dark:#3A0B10; --dark-2:#4A1218; --dark-line:rgba(255,226,228,.14);
-  --on-dark:#ECD5D7; --on-dark-2:#CDA9AD; --on-dark-3:#B99297;
+  /* Бараан дэвсгэр: гүн хөх — брэндийн улааныг тодруулна; дээрх текстүүд хүйтэвтэр цайвар */
+  --dark:#14213D; --dark-2:#1C2B4D; --dark-line:rgba(220,228,242,.14);
+  --on-dark:#DCE3EF; --on-dark-2:#AAB6CB; --on-dark-3:#95A2BA;
   --ink:#1C1B22; --text:#3B3A44; --muted:#6E6D78; --line:#E6E6EB;
   --bg:#FFFFFF; --bg-alt:#F4F4F7;
   --oxblood:#4A0D12;
@@ -191,7 +191,7 @@ html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
 .step h3{margin-bottom:8px}
 .step p{color:var(--muted);font-size:15px}
 .step .when{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--red);background:var(--red-soft);padding:4px 10px;border-radius:999px}
-.step.is-key .when{background:rgba(255,226,228,.12);color:#FFC9CC}
+.step.is-key .when{background:rgba(220,228,242,.12);color:#FFC9CC}
 
 /* About */
 .about{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
@@ -249,7 +249,7 @@ html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
 /* Photo band: rounded card */
 .band-sec{padding-bottom:0}
 .photo-band{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-lg);padding:80px 56px;background:var(--dark) url(../img/ub-street.jpg) center 55%/cover no-repeat;color:#fff}
-.photo-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(58,11,16,.93) 0%,rgba(58,11,16,.72) 50%,rgba(58,11,16,.15) 100%)}
+.photo-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,33,61,.93) 0%,rgba(20,33,61,.72) 50%,rgba(20,33,61,.15) 100%)}
 .photo-band h2{color:#fff;max-width:13em}
 .photo-band p{color:var(--on-dark);margin:16px 0 28px;max-width:30em;font-size:17px}
 
