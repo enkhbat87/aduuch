@@ -111,11 +111,10 @@ const scheduleNow = () => cleanSchedule(settings.schedule || DEFAULT_SCHEDULE);
 
 // Сайтын солих боломжтой зургууд. Хоосон бол анхны зургийг харуулна.
 const IMAGE_SLOTS = ['slideCar', 'slidePhone', 'slideHome', 'car', 'phone', 'realestate', 'about', 'band'];
-const DEFAULT_IMAGES = { slideCar: '/img/ub-street.jpg', slidePhone: '', slideHome: '/img/ub-skyline.jpg', car: '/img/s1.jpg', phone: '', realestate: '/img/ub-apartments.jpg', about: '/img/hero.jpg', band: '/img/ub-street.jpg' };
+const DEFAULT_IMAGES = { slideCar: '/img/banner-car.jpg', slidePhone: '/img/banner-ab.jpg', slideHome: '/img/ub-skyline.jpg', car: '/img/s1.jpg', phone: '', realestate: '/img/ub-apartments.jpg', about: '/img/hero.jpg', band: '/img/ub-street.jpg' };
 // Wikimedia Commons зургийн зохиогчийн нэрийг заавал дурдана (CC BY). Тухайн зураг ашиглагдаж байвал л харуулна.
 const IMAGE_CREDITS = {
   slideHome: '<a href="https://commons.wikimedia.org/wiki/File:New_Ulaanbaatar_skyline_(7341288738).jpg" target="_blank" rel="noopener">Francisco Anzola</a> (CC BY 2.0)',
-  slideCar: '<a href="https://commons.wikimedia.org/wiki/File:2024-10-18_Ulaanbaatar_1.jpg" target="_blank" rel="noopener">Alexkom000</a> (CC BY 4.0)',
   realestate: '<a href="https://commons.wikimedia.org/wiki/File:Ulaanbaatar_aerial_view_(Khan-Uul_District).jpg" target="_blank" rel="noopener">Quintin Soloviev</a> (CC BY 4.0)',
   band: '<a href="https://commons.wikimedia.org/wiki/File:2024-10-18_Ulaanbaatar_1.jpg" target="_blank" rel="noopener">Alexkom000</a> (CC BY 4.0)',
 };
@@ -485,6 +484,22 @@ function timelineTicks(sch) {
   return out.join('');
 }
 
+const PHOTO_SLIDES = new Set(['/img/ub-skyline.jpg', '/img/ub-street.jpg']);
+function slideVars(imgs, phoneArt) {
+  const out = {}; let banners = 0;
+  [['car', 'slideCar'], ['phone', 'slidePhone'], ['home', 'slideHome']].forEach(([k, slot], i) => {
+    const src = imgs[slot];
+    const banner = !!src && !PHOTO_SLIDES.has(src);
+    if (banner) banners++;
+    out[`slide.${k}.cls`] = banner ? ' is-banner' : '';
+    out[`slide.${k}.media`] = src
+      ? `<img class="slide-img" src="${attr(src)}" alt=""${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`
+      : '<div class="slide-art">' + phoneArt + '</div>';
+  });
+  out['slider.cls'] = banners ? ' has-banner' : '';
+  return out;
+}
+
 async function renderPage(page, lang, search) {
   const dict = await dictFor(lang);
   const sch = scheduleNow(), st = scheduleText(sch, lang, dict);
@@ -507,11 +522,9 @@ async function renderPage(page, lang, search) {
     // Hero картад тайлбарын эхний өгүүлбэр л орно (бүтэн тайлбар зээлийн нөхцөл хэсэгт бий)
     ...Object.fromEntries(['car', 'phone', 'home'].map((k) => [`hero.${k}`, (String(dict[`loans.${k}.desc`] || '').match(/^[^.。]*[.。]/) || [dict[`loans.${k}.desc`] || ''])[0]])),
     'img.car': attr(imgs.car), 'img.realestate': attr(imgs.realestate), 'img.about': attr(imgs.about),
-    // Slider-ийн зураг: оруулаагүй бол утасны слайдад чимэглэл зурна
-    'slide.car.media': `<img class="slide-img" src="${attr(imgs.slideCar)}" alt="" fetchpriority="high">`,
-    'slide.home.media': `<img class="slide-img" src="${attr(imgs.slideHome)}" alt="" loading="lazy">`,
-    'slide.phone.media': imgs.slidePhone ? `<img class="slide-img" src="${attr(imgs.slidePhone)}" alt="" loading="lazy">`
-      : '<div class="slide-art">' + await readText(path.join(PARTIALS_DIR, 'phone-art.html')) + '</div>',
+    // Slider-ийн зураг. Текстгүй гэрэл зураг дээр сайт өөрөө текст бичнэ;
+    // бусад (банннер) зургийг бүтнээр нь харуулж, текстийг гар утсан дээр л зургийн доор гаргана.
+    ...slideVars(imgs, await readText(path.join(PARTIALS_DIR, 'phone-art.html'))),
     'style.band': isDefault('band') ? '' : ` style="background-image:url('${attr(imgs.band)}')"`,
     'media.phone': imgs.phone ? `<img src="${attr(imgs.phone)}" alt="{{loans.phone.alt}}" loading="lazy">` : await readText(path.join(PARTIALS_DIR, 'phone-art.html')),
     credits: credits.length ? ' {{footer.photos}}: ' + credits.join(', ') + ' — Wikimedia Commons.' : '',

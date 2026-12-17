@@ -15,9 +15,10 @@
 <section class="hero">
   <div class="wrap">
     <h1 class="sr-only">{{hero.h1}}</h1>
-    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="{{slide.label}}">
-      <div class="slide is-active" id="slide-car" role="tabpanel" aria-labelledby="tab-car">
+    <div class="slider{{slider.cls}}" id="slider" aria-roledescription="carousel" aria-label="{{slide.label}}">
+      <div class="slide is-active{{slide.car.cls}}" id="slide-car" role="tabpanel" aria-labelledby="tab-car">
         {{slide.car.media}}
+        <a class="slide-link" href="#apply" data-type="t-car" tabindex="-1" aria-hidden="true"></a>
         <div class="slide-copy">
           <h2>{{slide.car.title}}</h2>
           <p>{{loans.car.desc}}</p>
@@ -31,8 +32,9 @@
           </div>
         </div>
       </div>
-      <div class="slide" id="slide-phone" role="tabpanel" aria-labelledby="tab-phone" aria-hidden="true">
+      <div class="slide{{slide.phone.cls}}" id="slide-phone" role="tabpanel" aria-labelledby="tab-phone" aria-hidden="true">
         {{slide.phone.media}}
+        <a class="slide-link" href="#apply" data-type="t-phone" tabindex="-1" aria-hidden="true"></a>
         <div class="slide-copy">
           <h2>{{slide.phone.title}}</h2>
           <p>{{loans.phone.desc}}</p>
@@ -46,8 +48,9 @@
           </div>
         </div>
       </div>
-      <div class="slide" id="slide-home" role="tabpanel" aria-labelledby="tab-home" aria-hidden="true">
+      <div class="slide{{slide.home.cls}}" id="slide-home" role="tabpanel" aria-labelledby="tab-home" aria-hidden="true">
         {{slide.home.media}}
+        <a class="slide-link" href="#apply" data-type="t-home" tabindex="-1" aria-hidden="true"></a>
         <div class="slide-copy">
           <h2>{{slide.home.title}}</h2>
           <p>{{loans.home.desc}}</p>
