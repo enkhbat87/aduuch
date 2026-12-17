@@ -102,12 +102,6 @@ html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
 .slide-facts li{padding:6px 12px;border:1px solid rgba(220,228,242,.28);border-radius:10px;background:rgba(255,255,255,.06);font-size:13px;color:var(--on-dark)}
 .slide-facts b{margin-left:4px;color:#fff;font-weight:800}
 .slide-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.slide-link{display:none}
-.slider.has-banner .slide{min-height:0;aspect-ratio:1920/731}
-.slide.is-banner::before{display:none}
-.slide.is-banner .slide-copy{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0)}
-.slide.is-banner .slide-actions{display:none}
-.slide.is-banner .slide-link{display:block;position:absolute;inset:0;z-index:3}
 .btn-glass{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)}
 .btn-glass:hover{background:rgba(255,255,255,.16)}
 .slide-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
@@ -347,12 +341,6 @@ html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
   .head-phone+.lang-switch{margin-left:0}
 }
 @media (max-width:1080px){
-  .slider.has-banner .slide{aspect-ratio:auto;min-height:0}
-  .slide.is-banner{flex-direction:column;align-items:stretch;justify-content:flex-start}
-  .slide.is-banner .slide-img{position:relative;height:auto;aspect-ratio:1920/731}
-  .slide.is-banner .slide-copy{position:relative;width:auto;max-width:none;height:auto;margin:0;padding:28px 40px 32px;overflow:visible;clip:auto}
-  .slide.is-banner .slide-actions{display:flex}
-  .slide.is-banner .slide-link{display:none}
   .apply-card{grid-template-columns:1fr;gap:36px;padding:36px}
   .loan,.loan:nth-child(even){grid-template-columns:1fr;grid-template-areas:"media" "text" "terms" "btn";gap:0}
   .loan-media{margin-bottom:28px}
@@ -391,7 +379,6 @@ html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
   .slide:has(.slide-art){flex-direction:column;align-items:stretch;justify-content:flex-end}
   .slide-art{position:relative;inset:auto;width:auto;height:200px;flex:none}
   .slide-copy{padding:24px 20px 22px}
-  .slide.is-banner .slide-copy{padding:22px 20px 22px}
   .slide-copy h2{font-size:24px}
   .slide-copy p{font-size:14px;margin-top:8px}
   .slide-facts{margin-top:16px;gap:8px}
