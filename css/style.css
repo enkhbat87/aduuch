@@ -95,13 +95,13 @@ html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
 .slide-art{position:absolute;top:0;right:0;bottom:0;width:58%;z-index:0}
 .slide-art svg{width:100%;height:100%}
 .slide:has(.slide-art)::before{display:none}
-.slide-copy{position:relative;z-index:2;max-width:560px;padding:56px 64px}
-.slide-copy h2{font-size:clamp(30px,3.4vw,46px);line-height:1.08;letter-spacing:-.025em;color:#fff}
-.slide-copy p{margin-top:16px;font-size:17px;line-height:1.55;color:var(--on-dark);max-width:30em}
-.slide-facts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
-.slide-facts li{padding:8px 14px;border:1px solid rgba(220,228,242,.28);border-radius:12px;background:rgba(255,255,255,.06);font-size:14px;color:var(--on-dark)}
+.slide-copy{position:relative;z-index:2;max-width:500px;padding:48px 56px}
+.slide-copy h2{font-size:clamp(26px,2.7vw,36px);line-height:1.08;letter-spacing:-.025em;color:#fff}
+.slide-copy p{margin-top:12px;font-size:15.5px;line-height:1.55;color:var(--on-dark);max-width:30em}
+.slide-facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.slide-facts li{padding:6px 12px;border:1px solid rgba(220,228,242,.28);border-radius:10px;background:rgba(255,255,255,.06);font-size:13px;color:var(--on-dark)}
 .slide-facts b{margin-left:4px;color:#fff;font-weight:800}
-.slide-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.slide-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn-glass{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)}
 .btn-glass:hover{background:rgba(255,255,255,.16)}
 .slide-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
@@ -378,10 +378,11 @@ html:lang(ko) body,html:lang(ja) body,html:lang(zh-Hans) body{line-height:1.75}
   .slide::before{background:linear-gradient(180deg,rgba(20,33,61,.15) 0%,rgba(20,33,61,.55) 34%,rgba(20,33,61,.95) 62%)}
   .slide:has(.slide-art){flex-direction:column;align-items:stretch;justify-content:flex-end}
   .slide-art{position:relative;inset:auto;width:auto;height:200px;flex:none}
-  .slide-copy{padding:28px 22px 26px}
-  .slide-copy p{font-size:15px;margin-top:10px}
+  .slide-copy{padding:24px 20px 22px}
+  .slide-copy h2{font-size:24px}
+  .slide-copy p{font-size:14px;margin-top:8px}
   .slide-facts{margin-top:16px;gap:8px}
-  .slide-facts li{font-size:13px;padding:6px 10px}
+  .slide-facts li{font-size:12.5px;padding:5px 10px}
   .slide-actions{margin-top:20px}
   .slide-actions .btn{flex:1}
   .slide-tabs{gap:8px;margin-top:10px}
