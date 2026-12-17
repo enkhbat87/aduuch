@@ -414,12 +414,14 @@ async function api(req, res, url) {
 
 // ---------- Олон хэлний хуудас (сервер талд орчуулна) ----------
 const LANGS = {
-  mn: { html: 'mn', label: 'Монгол', short: 'МН', font: '' },
-  en: { html: 'en', label: 'English', short: 'EN', font: '' },
-  ko: { html: 'ko', label: '한국어', short: 'KO', font: 'Noto+Sans+KR:wght@400;500;700;800' },
-  ja: { html: 'ja', label: '日本語', short: 'JA', font: 'Noto+Sans+JP:wght@400;500;700;800' },
-  zh: { html: 'zh-Hans', label: '中文', short: 'ZH', font: 'Noto+Sans+SC:wght@400;500;700;800' },
+  mn: { flag: 'mn', html: 'mn', label: 'Монгол', short: 'МН', font: '' },
+  en: { flag: 'gb', html: 'en', label: 'English', short: 'EN', font: '' },
+  ko: { flag: 'kr', html: 'ko', label: '한국어', short: 'KO', font: 'Noto+Sans+KR:wght@400;500;700;800' },
+  ja: { flag: 'jp', html: 'ja', label: '日本語', short: 'JA', font: 'Noto+Sans+JP:wght@400;500;700;800' },
+  zh: { flag: 'cn', html: 'zh-Hans', label: '中文', short: 'ZH', font: 'Noto+Sans+SC:wght@400;500;700;800' },
 };
+// Хэлний сонголтын далбаа (англи хэлэнд Их Британийн далбаа). alt хоосон: хэлний нэр хажууд нь бичигдсэн
+const flagImg = (l) => `<img class="flag flag-${LANGS[l].flag}" src="/img/flags/${LANGS[l].flag}.svg" alt="" width="24" height="16">`;
 const PAGE_ROUTES = { '/': 'home', '/index.html': 'home', '/news': 'news', '/news.html': 'news', '/info': 'info', '/info.html': 'info' };
 const PAGE_FILES = { home: 'index.html', news: 'news.html', info: 'info.html' };
 const PAGE_PATHS = { home: '/', news: '/news', info: '/info' };
@@ -508,8 +510,8 @@ async function renderPage(page, lang, search) {
       },
       t: Object.fromEntries(Object.entries(dict).filter(([k]) => k.startsWith('js.'))),
     }).replace(/</g, '\\u003c') + '</script>',
-    langSwitch: `<details class="lang-switch"><summary aria-label="${attr(dict['lang.label'])}">${LANGS[lang].short}</summary><ul>`
-      + Object.keys(LANGS).map((l) => `<li><a href="${hrefFor(l)}" hreflang="${LANGS[l].html}" lang="${LANGS[l].html}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANGS[l].label}</a></li>`).join('')
+    langSwitch: `<details class="lang-switch"><summary aria-label="${attr(dict['lang.label'])}">${flagImg(lang)}${LANGS[lang].short}</summary><ul>`
+      + Object.keys(LANGS).map((l) => `<li><a href="${hrefFor(l)}" hreflang="${LANGS[l].html}" lang="${LANGS[l].html}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${flagImg(l)}${LANGS[l].label}</a></li>`).join('')
       + '</ul></details>',
   };
   // Хоёр удаа орлуулна: орчуулгын текст дотор {{base}} байж болно
