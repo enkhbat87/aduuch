@@ -422,6 +422,18 @@ const LANGS = {
 };
 // Хэлний сонголтын далбаа (англи хэлэнд Их Британийн далбаа). alt хоосон: хэлний нэр хажууд нь бичигдсэн
 const flagImg = (l) => `<img class="flag flag-${LANGS[l].flag}" src="/img/flags/${LANGS[l].flag}.svg" alt="" width="24" height="16">`;
+// Толгойн цэсэнд байнга харагдах утас (админы "Компанийн мэдээлэл" → Утас). 8 оронтой бол 4+4 хэлбэрээр.
+// Гадаад хэлний хувилбарт Монголын улсын код (+976)-ыг нэмж харуулна (гадаадаас залгахад хэрэгтэй).
+function headPhone(dict, lang) {
+  const raw = String((settings.company && settings.company.phone) || '').trim();
+  let tel = raw.replace(/[^\d+]/g, '');
+  if (!tel) return '';
+  let shown = /^\d{8}$/.test(raw) ? raw.slice(0, 4) + ' ' + raw.slice(4) : raw;
+  if (lang !== 'mn' && /^\d{8}$/.test(tel)) { tel = '+976' + tel; shown = '+976 ' + shown; }
+  return `<a class="head-phone" href="tel:${attr(tel)}" aria-label="${attr(dict['js.c.phone'] + ': ' + shown)}">`
+    + '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
+    + `<span>${attr(shown)}</span></a>`;
+}
 const PAGE_ROUTES = { '/': 'home', '/index.html': 'home', '/news': 'news', '/news.html': 'news', '/info': 'info', '/info.html': 'info' };
 const PAGE_FILES = { home: 'index.html', news: 'news.html', info: 'info.html' };
 const PAGE_PATHS = { home: '/', news: '/news', info: '/info' };
@@ -510,6 +522,7 @@ async function renderPage(page, lang, search) {
       },
       t: Object.fromEntries(Object.entries(dict).filter(([k]) => k.startsWith('js.'))),
     }).replace(/</g, '\\u003c') + '</script>',
+    headPhone: headPhone(dict, lang),
     langSwitch: `<details class="lang-switch"><summary aria-label="${attr(dict['lang.label'])}">${flagImg(lang)}${LANGS[lang].short}</summary><ul>`
       + Object.keys(LANGS).map((l) => `<li><a href="${hrefFor(l)}" hreflang="${LANGS[l].html}" lang="${LANGS[l].html}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${flagImg(l)}${LANGS[l].label}</a></li>`).join('')
       + '</ul></details>',
