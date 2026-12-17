@@ -198,5 +198,9 @@
  "js.clock.tomorrow": "明天",
  "js.clock.onDay": "{day}",
  "hero.cardSub": "条件与所需材料",
- "dock.aria": "快捷链接"
+ "dock.aria": "快捷链接",
+ "slide.car.title": "汽车抵押贷款",
+ "slide.phone.title": "手机号码抵押贷款",
+ "slide.home.title": "房产抵押贷款",
+ "slide.label": "贷款类型"
 }

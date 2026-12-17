@@ -110,10 +110,12 @@ function cleanSchedule(v, fallback) {
 const scheduleNow = () => cleanSchedule(settings.schedule || DEFAULT_SCHEDULE);
 
 // Сайтын солих боломжтой зургууд. Хоосон бол анхны зургийг харуулна.
-const IMAGE_SLOTS = ['hero', 'car', 'phone', 'realestate', 'about', 'band'];
-const DEFAULT_IMAGES = { hero: '', car: '/img/s1.jpg', phone: '', realestate: '/img/ub-apartments.jpg', about: '/img/hero.jpg', band: '/img/ub-street.jpg' };
+const IMAGE_SLOTS = ['slideCar', 'slidePhone', 'slideHome', 'car', 'phone', 'realestate', 'about', 'band'];
+const DEFAULT_IMAGES = { slideCar: '/img/ub-street.jpg', slidePhone: '', slideHome: '/img/ub-skyline.jpg', car: '/img/s1.jpg', phone: '', realestate: '/img/ub-apartments.jpg', about: '/img/hero.jpg', band: '/img/ub-street.jpg' };
 // Wikimedia Commons зургийн зохиогчийн нэрийг заавал дурдана (CC BY). Тухайн зураг ашиглагдаж байвал л харуулна.
 const IMAGE_CREDITS = {
+  slideHome: '<a href="https://commons.wikimedia.org/wiki/File:New_Ulaanbaatar_skyline_(7341288738).jpg" target="_blank" rel="noopener">Francisco Anzola</a> (CC BY 2.0)',
+  slideCar: '<a href="https://commons.wikimedia.org/wiki/File:2024-10-18_Ulaanbaatar_1.jpg" target="_blank" rel="noopener">Alexkom000</a> (CC BY 4.0)',
   realestate: '<a href="https://commons.wikimedia.org/wiki/File:Ulaanbaatar_aerial_view_(Khan-Uul_District).jpg" target="_blank" rel="noopener">Quintin Soloviev</a> (CC BY 4.0)',
   band: '<a href="https://commons.wikimedia.org/wiki/File:2024-10-18_Ulaanbaatar_1.jpg" target="_blank" rel="noopener">Alexkom000</a> (CC BY 4.0)',
 };
@@ -489,7 +491,7 @@ async function renderPage(page, lang, search) {
   const imgs = { ...DEFAULT_IMAGES };
   for (const k of IMAGE_SLOTS) if ((settings.images || {})[k]) imgs[k] = settings.images[k];
   const isDefault = (k) => imgs[k] === DEFAULT_IMAGES[k];
-  const credits = Object.keys(IMAGE_CREDITS).filter(isDefault).map((k) => IMAGE_CREDITS[k]);
+  const credits = [...new Set(Object.keys(IMAGE_CREDITS).filter(isDefault).map((k) => IMAGE_CREDITS[k]))];
   let html = await readText(path.join(ROOT, PAGE_FILES[page]));
   html = await replaceAsync(html, /<!--#include (\w+)-->/g, (m, name) => readText(path.join(PARTIALS_DIR, name + '.html')));
   const qs = page === 'news' && search ? search : '';
@@ -505,9 +507,12 @@ async function renderPage(page, lang, search) {
     // Hero картад тайлбарын эхний өгүүлбэр л орно (бүтэн тайлбар зээлийн нөхцөл хэсэгт бий)
     ...Object.fromEntries(['car', 'phone', 'home'].map((k) => [`hero.${k}`, (String(dict[`loans.${k}.desc`] || '').match(/^[^.。]*[.。]/) || [dict[`loans.${k}.desc`] || ''])[0]])),
     'img.car': attr(imgs.car), 'img.realestate': attr(imgs.realestate), 'img.about': attr(imgs.about),
-    'style.hero': isDefault('hero') ? '' : ` style="background-image:url('${attr(imgs.hero)}')"`,
+    // Slider-ийн зураг: оруулаагүй бол утасны слайдад чимэглэл зурна
+    'slide.car.media': `<img class="slide-img" src="${attr(imgs.slideCar)}" alt="" fetchpriority="high">`,
+    'slide.home.media': `<img class="slide-img" src="${attr(imgs.slideHome)}" alt="" loading="lazy">`,
+    'slide.phone.media': imgs.slidePhone ? `<img class="slide-img" src="${attr(imgs.slidePhone)}" alt="" loading="lazy">`
+      : '<div class="slide-art">' + await readText(path.join(PARTIALS_DIR, 'phone-art.html')) + '</div>',
     'style.band': isDefault('band') ? '' : ` style="background-image:url('${attr(imgs.band)}')"`,
-    heroCredit: '',
     'media.phone': imgs.phone ? `<img src="${attr(imgs.phone)}" alt="{{loans.phone.alt}}" loading="lazy">` : await readText(path.join(PARTIALS_DIR, 'phone-art.html')),
     credits: credits.length ? ' {{footer.photos}}: ' + credits.join(', ') + ' — Wikimedia Commons.' : '',
     'cur.info': page === 'info' ? ' aria-current="page"' : '',

@@ -198,5 +198,9 @@
  "js.clock.tomorrow": "明日",
  "js.clock.onDay": "{day}",
  "hero.cardSub": "条件と必要書類",
- "dock.aria": "クイックリンク"
+ "dock.aria": "クイックリンク",
+ "slide.car.title": "自動車担保ローン",
+ "slide.phone.title": "電話番号担保ローン",
+ "slide.home.title": "不動産担保ローン",
+ "slide.label": "ローンの種類"
 }

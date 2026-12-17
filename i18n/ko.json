@@ -198,5 +198,9 @@
  "js.clock.tomorrow": "내일",
  "js.clock.onDay": "{day}",
  "hero.cardSub": "조건 및 필요 서류",
- "dock.aria": "바로가기"
+ "dock.aria": "바로가기",
+ "slide.car.title": "자동차 담보 대출",
+ "slide.phone.title": "전화번호 담보 대출",
+ "slide.home.title": "부동산 담보 대출",
+ "slide.label": "대출 종류"
 }

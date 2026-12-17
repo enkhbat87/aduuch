@@ -12,21 +12,62 @@
 <main id="top">
 
 <!-- HERO -->
-<section class="hero"{{style.hero}}>
+<section class="hero">
   <div class="wrap">
-    <h1>{{hero.h1}}</h1>
-    <p class="lead">{{hero.lead}}</p>
-    <div class="hero-actions">
-      <a href="#apply" class="btn btn-primary">{{cta.apply}}</a>
-      <a href="#loans" class="btn btn-line">{{nav.loans}}</a>
+    <h1 class="sr-only">{{hero.h1}}</h1>
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="{{slide.label}}">
+      <div class="slide is-active" id="slide-car" role="tabpanel" aria-labelledby="tab-car">
+        {{slide.car.media}}
+        <div class="slide-copy">
+          <h2>{{slide.car.title}}</h2>
+          <p>{{loans.car.desc}}</p>
+          <ul class="slide-facts" data-facts="car">
+            <li>{{hero.fee}} <b>0%</b></li>
+            <li>{{hero.decision}} <b>{{hero.decisionVal}}</b></li>
+          </ul>
+          <div class="slide-actions">
+            <a href="#apply" class="btn btn-primary" data-type="t-car">{{cta.apply}}</a>
+            <a href="#loan-car" class="btn btn-glass">{{nav.loans}}</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" id="slide-phone" role="tabpanel" aria-labelledby="tab-phone" aria-hidden="true">
+        {{slide.phone.media}}
+        <div class="slide-copy">
+          <h2>{{slide.phone.title}}</h2>
+          <p>{{loans.phone.desc}}</p>
+          <ul class="slide-facts" data-facts="phone">
+            <li>{{hero.fee}} <b>0%</b></li>
+            <li>{{hero.decision}} <b>{{hero.decisionVal}}</b></li>
+          </ul>
+          <div class="slide-actions">
+            <a href="#apply" class="btn btn-primary" data-type="t-phone">{{cta.apply}}</a>
+            <a href="#loan-phone" class="btn btn-glass">{{nav.loans}}</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" id="slide-home" role="tabpanel" aria-labelledby="tab-home" aria-hidden="true">
+        {{slide.home.media}}
+        <div class="slide-copy">
+          <h2>{{slide.home.title}}</h2>
+          <p>{{loans.home.desc}}</p>
+          <ul class="slide-facts" data-facts="realestate">
+            <li>{{hero.fee}} <b>0%</b></li>
+            <li>{{hero.decision}} <b>{{hero.decisionVal}}</b></li>
+          </ul>
+          <div class="slide-actions">
+            <a href="#apply" class="btn btn-primary" data-type="t-home">{{cta.apply}}</a>
+            <a href="#loan-home" class="btn btn-glass">{{nav.loans}}</a>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="hero-cards">
-      <a class="hcard" href="#loan-car"><span class="hcard-media"><img src="{{img.car}}" alt="" loading="eager"></span><span class="hcard-body"><b>{{loans.car.title}}</b><small>{{hero.car}}</small></span></a>
-      <a class="hcard" href="#loan-phone"><span class="hcard-media">{{media.phone}}</span><span class="hcard-body"><b>{{loans.phone.title}}</b><small>{{hero.phone}}</small></span></a>
-      <a class="hcard" href="#loan-home"><span class="hcard-media"><img src="{{img.realestate}}" alt="" loading="eager"></span><span class="hcard-body"><b>{{loans.home.title}}</b><small>{{hero.home}}</small></span></a>
+    <div class="slide-tabs" role="tablist" aria-label="{{slide.label}}">
+      <button type="button" class="stab is-active" role="tab" id="tab-car" aria-controls="slide-car" aria-selected="true"><b>{{loans.car.title}}</b><small>{{hero.car}}</small><span class="stab-bar" aria-hidden="true"></span></button>
+      <button type="button" class="stab" role="tab" id="tab-phone" aria-controls="slide-phone" aria-selected="false" tabindex="-1"><b>{{loans.phone.title}}</b><small>{{hero.phone}}</small><span class="stab-bar" aria-hidden="true"></span></button>
+      <button type="button" class="stab" role="tab" id="tab-home" aria-controls="slide-home" aria-selected="false" tabindex="-1"><b>{{loans.home.title}}</b><small>{{hero.home}}</small><span class="stab-bar" aria-hidden="true"></span></button>
     </div>
   </div>
-{{heroCredit}}
 </section>
 
 <!-- APPLY -->

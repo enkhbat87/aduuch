@@ -51,8 +51,8 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 30000);
 
-// Зээлийн төрлийн мөрөөс сонгоход hero маягтын барьцааг сонгоно
-document.querySelectorAll('.loan [data-type]').forEach((a) => a.addEventListener('click', () => {
+// Зээлийн төрөл эсвэл слайдаас "Хүсэлт илгээх" дарахад маягтын барьцааг сонгоно
+document.querySelectorAll('a[data-type]').forEach((a) => a.addEventListener('click', () => {
   document.getElementById(a.dataset.type).checked = true;
 }));
 
@@ -159,4 +159,69 @@ loadSettings().then((raw) => {
   $('calc-seg').addEventListener('change', setup);
   ['calc-amount', 'calc-term', 'calc-rate'].forEach((id) => $(id).addEventListener('input', calc));
   setup();
+});
+
+// ---------- Нүүрний slider ----------
+(function () {
+  const slider = document.getElementById('slider');
+  if (!slider) return;
+  const hero = slider.closest('.hero');
+  const slides = [...slider.querySelectorAll('.slide')];
+  const tabs = [...hero.querySelectorAll('.stab')];
+  let cur = 0;
+  function show(i, focus) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('is-active', k === cur); s.setAttribute('aria-hidden', String(k !== cur)); });
+    tabs.forEach((t, k) => {
+      const on = k === cur;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      // Явцын зураасыг дахин эхлүүлнэ
+      const bar = t.querySelector('.stab-bar');
+      if (on) { bar.style.display = 'none'; void bar.offsetWidth; bar.style.display = ''; }
+    });
+    if (focus) tabs[cur].focus();
+  }
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => show(k));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(cur + (e.key === 'ArrowRight' ? 1 : -1), true); }
+    });
+    // Явцын зураас дүүрэхэд дараагийн слайд руу шилжинэ (хөдөлгөөн багасгасан үед автоматаар солигдохгүй)
+    t.querySelector('.stab-bar').addEventListener('animationend', () => { if (k === cur) show(cur + 1); });
+  });
+  // Хулганаар заах, гараар удирдах үед зогсоно
+  const pause = (on) => hero.classList.toggle('slider-paused', on);
+  hero.addEventListener('mouseenter', () => pause(true));
+  hero.addEventListener('mouseleave', () => pause(hero.contains(document.activeElement)));
+  hero.addEventListener('focusin', () => pause(true));
+  hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) pause(false); });
+  // Гар утсан дээр хуруугаар гүйлгэх
+  let x0 = null;
+  slider.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+  // #slide-phone гэх мэт холбоосоор тухайн слайдыг шууд нээнэ
+  const fromHash = slides.findIndex((s) => '#' + s.id === location.hash);
+  if (fromHash > 0) show(fromHash);
+  hero.classList.add('slider-auto');
+})();
+
+// Слайдын нөхцөл: админаас хүү, хугацаа, дээд хэмжээ оруулсан бол нэмж харуулна
+loadSettings().then((s) => {
+  const products = localize(s).products;
+  document.querySelectorAll('[data-facts]').forEach((ul) => {
+    const p = products[ul.dataset.facts] || {};
+    const rate = has(p.rateMin) || has(p.rateMax);
+    const add = [
+      rate && [T('js.t.rate'), range(p.rateMin, p.rateMax, pctFmt)],
+      has(p.termMax) && [T('js.t.term'), T('js.t.upTo', { v: T('js.t.months', { n: p.termMax }) })],
+      has(p.maxAmount) && [T('js.t.amount'), T('js.t.upTo', { v: amountShort(p.maxAmount) })],
+    ].filter(Boolean);
+    ul.insertAdjacentHTML('beforeend', add.map(([k, v]) => `<li>${esc(k)} <b>${esc(v)}</b></li>`).join(''));
+  });
 });

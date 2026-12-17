@@ -198,5 +198,9 @@
  "js.clock.tomorrow": "tomorrow",
  "js.clock.onDay": "on {day}",
  "hero.cardSub": "Terms and documents",
- "dock.aria": "Quick links"
+ "dock.aria": "Quick links",
+ "slide.car.title": "Car-secured loans",
+ "slide.phone.title": "Phone-number-secured loans",
+ "slide.home.title": "Property-secured loans",
+ "slide.label": "Loan types"
 }

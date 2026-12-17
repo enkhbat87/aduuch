@@ -198,5 +198,9 @@
  "js.clock.tomorrow": "маргааш",
  "js.clock.onDay": "{day}",
  "hero.cardSub": "Нөхцөл, бүрдүүлэх материал",
- "dock.aria": "Хурдан холбоос"
+ "dock.aria": "Хурдан холбоос",
+ "slide.car.title": "Авто машин барьцаалсан зээл",
+ "slide.phone.title": "Утасны дугаар барьцаалсан зээл",
+ "slide.home.title": "Үл хөдлөх хөрөнгө барьцаалсан зээл",
+ "slide.label": "Зээлийн төрлүүд"
 }
