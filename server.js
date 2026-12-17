@@ -111,10 +111,9 @@ const scheduleNow = () => cleanSchedule(settings.schedule || DEFAULT_SCHEDULE);
 
 // Сайтын солих боломжтой зургууд. Хоосон бол анхны зургийг харуулна.
 const IMAGE_SLOTS = ['hero', 'car', 'phone', 'realestate', 'about', 'band'];
-const DEFAULT_IMAGES = { hero: '/img/ub-skyline.jpg', car: '/img/s1.jpg', phone: '', realestate: '/img/ub-apartments.jpg', about: '/img/hero.jpg', band: '/img/ub-street.jpg' };
+const DEFAULT_IMAGES = { hero: '', car: '/img/s1.jpg', phone: '', realestate: '/img/ub-apartments.jpg', about: '/img/hero.jpg', band: '/img/ub-street.jpg' };
 // Wikimedia Commons зургийн зохиогчийн нэрийг заавал дурдана (CC BY). Тухайн зураг ашиглагдаж байвал л харуулна.
 const IMAGE_CREDITS = {
-  hero: '<a href="https://commons.wikimedia.org/wiki/File:New_Ulaanbaatar_skyline_(7341288738).jpg" target="_blank" rel="noopener">Francisco Anzola</a> (CC BY 2.0)',
   realestate: '<a href="https://commons.wikimedia.org/wiki/File:Ulaanbaatar_aerial_view_(Khan-Uul_District).jpg" target="_blank" rel="noopener">Quintin Soloviev</a> (CC BY 4.0)',
   band: '<a href="https://commons.wikimedia.org/wiki/File:2024-10-18_Ulaanbaatar_1.jpg" target="_blank" rel="noopener">Alexkom000</a> (CC BY 4.0)',
 };
@@ -503,10 +502,12 @@ async function renderPage(page, lang, search) {
     'sched.range': st.range,
     'sched.label': attr(st.label),
     'sched.ticks': timelineTicks(sch),
+    // Hero картад тайлбарын эхний өгүүлбэр л орно (бүтэн тайлбар зээлийн нөхцөл хэсэгт бий)
+    ...Object.fromEntries(['car', 'phone', 'home'].map((k) => [`hero.${k}`, (String(dict[`loans.${k}.desc`] || '').match(/^[^.。]*[.。]/) || [dict[`loans.${k}.desc`] || ''])[0]])),
     'img.car': attr(imgs.car), 'img.realestate': attr(imgs.realestate), 'img.about': attr(imgs.about),
     'style.hero': isDefault('hero') ? '' : ` style="background-image:url('${attr(imgs.hero)}')"`,
     'style.band': isDefault('band') ? '' : ` style="background-image:url('${attr(imgs.band)}')"`,
-    heroCredit: isDefault('hero') ? '  <span class="hero-credit">{{hero.credit}}</span>' : '',
+    heroCredit: '',
     'media.phone': imgs.phone ? `<img src="${attr(imgs.phone)}" alt="{{loans.phone.alt}}" loading="lazy">` : await readText(path.join(PARTIALS_DIR, 'phone-art.html')),
     credits: credits.length ? ' {{footer.photos}}: ' + credits.join(', ') + ' — Wikimedia Commons.' : '',
     'cur.info': page === 'info' ? ' aria-current="page"' : '',
